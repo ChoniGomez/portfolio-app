@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useTabsContext } from "@/contexts/TabsContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { SkillIconsTypescript } from "./Icons/SkillIconsTypescript";
 import { VscodeIconsFileTypeLightJson } from "./Icons/VscodeIconsFileTypeLightJson";
 
 export function NavigationButtons() {
   const { addTab } = useTabsContext();
+  const { t } = useLanguage();
 
   return (
     <div className="flex flex-wrap gap-4">
@@ -21,7 +23,7 @@ export function NavigationButtons() {
           })
         }
       >
-        Saber más
+        {t.home.learnMore}
       </Link>
       <Link
         href="/contact"
@@ -34,14 +36,14 @@ export function NavigationButtons() {
           })
         }
       >
-        Contacto
+        {t.home.contact}
       </Link>
       <a
-        href="/CV - Jonathan M Gomez.pdf"
-        download="CV - Jonathan M Gomez.pdf"
+        href={t.cvUrl}
+        download={t.cvFileName}
         className="rounded border border-[#18B4C8] px-4 py-2 font-medium text-[#18B4C8] transition-colors hover:bg-[#18B4C8] hover:text-gray-900"
       >
-        Descargar CV
+        {t.home.downloadCv}
       </a>
     </div>
   );

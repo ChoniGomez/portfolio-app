@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { ContributionGraph } from "./ContributionGraph";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface GitHubProfile {
   avatarUrl: string;
@@ -35,6 +38,8 @@ export function GitHubProfile({
   initialProfile,
   initialContributions,
 }: GitHubProfileProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between rounded-lg bg-gray-800 p-4">
@@ -55,15 +60,15 @@ export function GitHubProfile({
         </div>
         <div className="hidden sm:flex sm:items-center sm:gap-4">
           <div className="text-base text-gray-200">
-            {initialProfile.repositories.totalCount} repositorios
+            {initialProfile.repositories.totalCount} {t.codingStats.repositories}
           </div>
           <div className="h-6 w-0.5 bg-gray-600" />
           <div className="text-base text-gray-200">
-            {initialProfile.followers.totalCount} seguidores
+            {initialProfile.followers.totalCount} {t.codingStats.followers}
           </div>
           <div className="h-6 w-0.5 bg-gray-600" />
           <div className="text-base text-gray-200">
-            {initialProfile.following.totalCount} siguiendo
+            {initialProfile.following.totalCount} {t.codingStats.following}
           </div>
         </div>
       </div>

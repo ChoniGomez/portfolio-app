@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CircularProgress } from "@/components/CircularProgress";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface BootScreenProps {
   onBootComplete: () => void;
@@ -9,6 +10,7 @@ interface BootScreenProps {
 
 export function BootScreen({ onBootComplete }: BootScreenProps) {
   const [progress, setProgress] = useState(0);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const startTime = Date.now();
@@ -33,7 +35,7 @@ export function BootScreen({ onBootComplete }: BootScreenProps) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-8">
       <h2 className="text-xl font-semibold text-gray-300">
-        Initializing Portfolio...
+        {t.common.initializingPortfolio}
       </h2>
       <CircularProgress value={progress} size={80} strokeWidth={6} />
     </div>

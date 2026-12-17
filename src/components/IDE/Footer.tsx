@@ -6,18 +6,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTabsContext } from "@/contexts/TabsContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useState, useEffect } from "react";
 import { VscodeIconsFileTypeDotenv } from "../Icons/VscodeIconsFileTypeDotenv";
 
 function LastUpdated() {
-  const [lastUpdated, setLastUpdated] = useState<string>("");
+  const { t } = useLanguage();
+  const [isoDate, setIsoDate] = useState<string>("");
+  const [fallbackDate, setFallbackDate] = useState<string>("");
 
   useEffect(() => {
     async function fetchLastUpdated() {
       try {
         const response = await fetch("/api/last-updated");
         const data = await response.json();
-        setLastUpdated(data.lastUpdated);
+        if (data.isoDate) {
+          setIsoDate(data.isoDate);
+        }
+        if (data.lastUpdated) {
+          setFallbackDate(data.lastUpdated);
+        }
       } catch (error) {
         console.error("Error fetching last updated time:", error);
       }
@@ -25,11 +33,25 @@ function LastUpdated() {
     fetchLastUpdated();
   }, []);
 
-  if (!lastUpdated) return null;
+  if (!isoDate && !fallbackDate) return null;
+
+  let formattedDate = fallbackDate || t.footer.unknown;
+  if (isoDate) {
+    const parsed = new Date(isoDate);
+    if (!Number.isNaN(parsed.getTime())) {
+      formattedDate = parsed.toLocaleDateString(t.locale, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
+  }
 
   return (
     <div className="flex items-center gap-1">
-      <span>Última actualización: {lastUpdated}</span>
+      <span>
+        {t.footer.lastUpdated}: {formattedDate}
+      </span>
     </div>
   );
 }
@@ -37,6 +59,7 @@ function LastUpdated() {
 export function Footer() {
   const router = useRouter();
   const { addTab } = useTabsContext();
+  const { t } = useLanguage();
 
   const handleStatsClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -80,7 +103,7 @@ export function Footer() {
         <Link
           href="/coding-stats"
           className="flex items-center hover:text-gray-300"
-          title="Estadísticas de código"
+          title={t.footer.codingStatsTitle}
           onClick={handleStatsClick}
         >
           <Image
@@ -88,7 +111,8 @@ export function Footer() {
             alt="Total time coded"
             width={100}
             height={16}
-            className="h-4 w-auto"
+            style={{ width: "auto", height: "auto" }}
+            className="max-h-4"
           />
         </Link>
         <LastUpdated />

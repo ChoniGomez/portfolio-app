@@ -1,8 +1,12 @@
+"use client";
+
 import { StyledCode } from "@/components/StyledCode";
-import { contactCode } from "@/markdown/contact";
 import { ContactForm } from "@/components/ContactForm";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+
   return (
     <div className="text-gray-300">
       <div className="relative lg:grid lg:grid-cols-2 lg:gap-8">
@@ -10,9 +14,9 @@ export default function ContactPage() {
         <div className="mb-6 mt-4">
           <div className="rounded-lg bg-gray-800">
             <h2 className="mb-6 px-6 pt-6 text-xl font-semibold text-gray-200">
-              Enlaces de Contacto y Redes
+              {t.contact.linksTitle}
             </h2>
-            <StyledCode code={contactCode} language="json" />
+            <StyledCode code={t.contact.codeSnippet} language="json" />
           </div>
         </div>
 
@@ -23,7 +27,7 @@ export default function ContactPage() {
         <div className="mb-6 mt-4">
           <div className="rounded-lg bg-gray-800 p-6">
             <h2 className="mb-6 text-xl font-semibold text-gray-200">
-              Envíame un mensaje
+              {t.contact.formTitle}
             </h2>
             <ContactForm />
           </div>

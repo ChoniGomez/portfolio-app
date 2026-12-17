@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 // This will be set at build time
-const BUILD_DATE = new Date().toISOString();
+const BUILD_DATE = '2026-12-17T12:07:37.639Z';
 
 export async function GET() {
   try {
@@ -14,7 +14,10 @@ export async function GET() {
       year: "numeric",
     });
 
-    return NextResponse.json({ lastUpdated: formattedDate });
+    return NextResponse.json({
+      lastUpdated: formattedDate,
+      isoDate: BUILD_DATE,
+    });
   } catch (error) {
     console.error("Error getting last updated date:", error);
     return NextResponse.json({ lastUpdated: "Unknown" });

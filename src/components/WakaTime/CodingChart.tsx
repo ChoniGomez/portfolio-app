@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ChartData {
   date: string;
@@ -17,10 +18,12 @@ interface ChartData {
 }
 
 export default function CodingChart({ data }: { data: ChartData[] }) {
+  const { t } = useLanguage();
+
   return (
     <div className="flex h-full min-h-[360px] w-full flex-col items-center justify-center rounded-lg bg-gray-800 p-4">
       <h2 className="mb-4 text-center text-lg font-medium text-gray-200">
-        Actividad de Programación (Últimos 30 Días)
+        {t.codingStats.codingActivityTitle}
       </h2>
       <div className="h-[calc(100%-2rem)] w-full">
         <ResponsiveContainer width="100%" height="100%">
@@ -39,7 +42,7 @@ export default function CodingChart({ data }: { data: ChartData[] }) {
               stroke="#9CA3AF"
               tick={{ fill: "#9CA3AF" }}
               label={{
-                value: "Horas",
+                value: t.codingStats.hoursAxisLabel,
                 angle: -90,
                 position: "insideLeft",
                 fill: "#9CA3AF",
@@ -55,8 +58,8 @@ export default function CodingChart({ data }: { data: ChartData[] }) {
               }}
               labelStyle={{ color: "#F3F4F6" }}
               formatter={(value: number) => [
-                `${value.toFixed(2)} horas`,
-                "Tiempo de Programación",
+                `${value.toFixed(2)} ${t.codingStats.hoursUnit}`,
+                t.codingStats.codingTimeLabel,
               ]}
             />
             <Area

@@ -5,6 +5,7 @@ import { AgGridReact } from "ag-grid-react";
 import { ColDef, Theme } from "ag-grid-community";
 import { themeQuartz, colorSchemeDarkBlue } from "ag-grid-community";
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -52,6 +53,7 @@ interface GitHistoryProps {
 }
 
 export function GitHistory({ initialCommits }: GitHistoryProps) {
+  const { t } = useLanguage();
   const [commits, setCommits] = useState<GitCommitRow[]>(initialCommits || []);
   const [isLoading, setIsLoading] = useState<boolean>(
     !initialCommits || initialCommits.length === 0,
@@ -72,8 +74,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
 
       if (!response.ok) {
         throw new Error(
-          data?.error ||
-          `Error en API de GitHub: ${response.status} (${response.statusText || "No se pudo consultar"})`,
+          data?.error || `GitHub API (${response.status})`,
         );
       }
 
@@ -116,7 +117,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
         extractedCommits = data.commits.map((c: ApiCommitItem) => {
           const sha = c.id || c.sha || c.hash || "";
           const authorName = c.author || c.authorName || "Jonathan Gomez";
-          const message = c.message || "(Sin mensaje de commit)";
+          const message = c.message || "";
           const date = c.date || "";
           const repoName = c.repoName || "ChoniGomez/portfolio-app";
           const commitUrl =
@@ -159,7 +160,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
 
           event.payload?.commits?.forEach((commit) => {
             const authorName = commit.author?.name || "Jonathan Gomez";
-            const message = commit.message || "(Sin mensaje de commit)";
+            const message = commit.message || "";
             const commitUrl = `https://github.com/${repoName}/commit/${commit.sha}`;
 
             extractedCommits.push({
@@ -189,11 +190,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       setCommits(extractedCommits);
     } catch (err) {
       if (!initialCommits || initialCommits.length === 0) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "No se pudo cargar la actividad reciente de GitHub",
-        );
+        setError(err instanceof Error ? err.message : "__FALLBACK__");
       }
     } finally {
       setIsLoading(false);
@@ -204,25 +201,28 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
     fetchPublicEvents();
   }, [fetchPublicEvents]);
 
-  const formatDate = (dateString: string) => {
-    try {
-      return new Date(dateString).toLocaleDateString("es-ES", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    } catch {
-      return dateString;
-    }
-  };
+  const formatDate = useCallback(
+    (dateString: string) => {
+      try {
+        return new Date(dateString).toLocaleDateString(t.locale, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      } catch {
+        return dateString;
+      }
+    },
+    [t.locale],
+  );
 
   const columnDefs = useMemo<ColDef<GitCommitRow>[]>(
     () => [
       {
         field: "sha",
-        headerName: "Hash de Commit",
+        headerName: t.gitHistory.columns.hash,
         width: 140,
         cellRenderer: (params: ICellRendererParams) => {
           const commitHash = params.data?.sha;
@@ -242,7 +242,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       },
       {
         field: "authorName",
-        headerName: "Autor",
+        headerName: t.gitHistory.columns.author,
         width: 170,
         valueGetter: (params) =>
           params.data?.authorName ||
@@ -251,10 +251,12 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       },
       {
         field: "message",
-        headerName: "Mensaje",
+        headerName: t.gitHistory.columns.message,
         flex: 1,
         valueGetter: (params) =>
-          params.data?.message || params.data?.commit?.message || "",
+          params.data?.message ||
+          params.data?.commit?.message ||
+          t.gitHistory.noCommitMessage,
         cellRenderer: (params: ICellRendererParams) => {
           const commitUrl = params.data?.commitUrl;
           return commitUrl ? (
@@ -273,7 +275,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       },
       {
         field: "date",
-        headerName: "Fecha",
+        headerName: t.gitHistory.columns.date,
         width: 190,
         valueGetter: (params) =>
           params.data?.date || params.data?.commit?.author?.date || "",
@@ -282,7 +284,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
         },
       },
     ],
-    [],
+    [t.gitHistory.columns, t.gitHistory.noCommitMessage, formatDate],
   );
 
   const defaultColDef = useMemo<ColDef>(
@@ -301,7 +303,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       <div className="flex min-h-[350px] w-full flex-col items-center justify-center space-y-4 rounded-xl border border-gray-800 bg-gray-900/50 p-12">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
         <p className="font-mono text-sm text-gray-400">
-          Cargando commits recientes desde la API de GitHub...
+          {t.gitHistory.loading}
         </p>
       </div>
     );
@@ -312,14 +314,16 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
     return (
       <div className="flex w-full flex-col items-center justify-center space-y-3 rounded-xl border border-red-900/50 bg-red-950/20 p-8 text-center">
         <p className="font-medium text-red-400">
-          Ocurrió un error al cargar la actividad reciente de GitHub
+          {t.gitHistory.errorTitle}
         </p>
-        <p className="font-mono text-xs text-red-300/80">{error}</p>
+        <p className="font-mono text-xs text-red-300/80">
+          {error === "__FALLBACK__" ? t.gitHistory.errorFallback : error}
+        </p>
         <button
           onClick={() => fetchPublicEvents()}
           className="mt-2 rounded-md border border-red-700/50 bg-red-900/40 px-4 py-1.5 text-xs text-red-200 transition-colors hover:bg-red-800/60"
         >
-          Reintentar
+          {t.gitHistory.retry}
         </button>
       </div>
     );
@@ -331,8 +335,8 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
       <div className="flex w-full flex-col items-center justify-center space-y-3 rounded-xl border border-gray-800 bg-gray-900/40 p-8 text-center">
         <p className="font-medium text-gray-300">
           {debugTotal !== null && debugTypes.length > 0
-            ? `Historial vacío. Eventos recibidos: ${debugTotal}. Tipos detectados: ${debugTypes.join(', ')}`
-            : "No se encontraron commits recientes en GitHub."}
+            ? `${t.gitHistory.emptyDebugPrefix} ${debugTotal}. ${t.gitHistory.emptyDebugTypes} ${debugTypes.join(", ")}`
+            : t.gitHistory.emptyState}
         </p>
         <a
           href="https://github.com/ChoniGomez"
@@ -340,7 +344,7 @@ export function GitHistory({ initialCommits }: GitHistoryProps) {
           rel="noopener noreferrer"
           className="font-mono text-sm text-blue-400 hover:underline"
         >
-          Ver perfil en GitHub &rarr;
+          {t.gitHistory.viewGithubProfile} &rarr;
         </a>
       </div>
     );

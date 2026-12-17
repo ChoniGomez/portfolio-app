@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { NavigationButtons } from "./NavigationButtons";
 import { TypeWriter } from "./TypeWriter";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function HomeContent() {
+  const { language, t } = useLanguage();
+
   return (
     <div className="flex w-full max-w-4xl flex-col space-y-6">
       {/* Profile Header with Avatar & Greeting */}
@@ -26,7 +31,7 @@ export function HomeContent() {
             {/* Live Status Badge */}
             <div
               className="absolute bottom-2 right-2 z-10 flex items-center justify-center rounded-full bg-gray-900/90 p-0.5 shadow-md border border-gray-700"
-              title="Disponible para proyectos"
+              title={t.common.availableForProjects}
             >
               <span className="relative flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -39,28 +44,30 @@ export function HomeContent() {
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-3 py-1 font-mono text-xs text-cyan-300">
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span>Ingeniero en Informática & Full Stack</span>
+            <span>{t.home.badge}</span>
           </div>
           <TypeWriter
-            text="Hola, soy Jonathan Matias Gomez"
+            text={t.home.greeting}
             className="text-3xl sm:text-4xl font-bold text-slate-200 tracking-tight"
           />
         </div>
       </div>
 
-      <p className="text-xl text-slate-400 leading-relaxed text-justify hyphens-auto" lang="es">
-        Ingeniero en Informática y Full Stack Developer residiendo en Posadas,
-        Misiones. Especializado en el desarrollo de aplicaciones web modernas,
-        inteligencia artificial, visión por computadora y electrónica integrada.
+      <p
+        className="text-xl text-slate-400 leading-relaxed text-justify hyphens-auto"
+        lang={language}
+      >
+        {t.home.bioParagraph1}
       </p>
-      <p className="text-lg text-slate-400 leading-relaxed text-justify hyphens-auto" lang="es">
-        Combino la excelencia técnica con la pasión por la enseñanza para
-        construir soluciones de software robustas y formar a la próxima
-        generación de desarrolladores. ¡Construyamos algo increíble juntos!
+      <p
+        className="text-lg text-slate-400 leading-relaxed text-justify hyphens-auto"
+        lang={language}
+      >
+        {t.home.bioParagraph2}
       </p>
       <NavigationButtons />
       <div className="text-sm text-[#898989] pt-2">
-        Diseño inspirado en{" "}
+        {t.home.designInspiredBy}{" "}
         <code className="text-[#18B4C8]">
           <a
             href="https://wiscaksono.com/"
@@ -71,7 +78,7 @@ export function HomeContent() {
             wiscaksono.com
           </a>
         </code>
-        {" y "}
+        {` ${t.home.and} `}
         <code className="text-[#18B4C8]">
           <a
             href="https://itscrazydev.netlify.app/"

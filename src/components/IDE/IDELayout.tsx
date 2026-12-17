@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Sidebar } from "./Sidebar";
 import { Tabs } from "./Tabs";
 import { Footer } from "./Footer";
+import { LanguageToggle } from "./LanguageToggle";
 import { DraggableWindow } from "./DraggableWindow";
 import { IDEWindowProvider } from "@/contexts/IDEWindowContext";
 import {
@@ -24,14 +25,19 @@ export function IDELayout({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen w-screen items-center justify-center overflow-hidden p-0 md:p-4">
         <DraggableWindow>
           {/* Title bar */}
-          <div className="handle flex h-8 cursor-move items-center border-b border-gray-800 bg-[#1f1f1f] px-3">
-            <div className="flex space-x-1.5">
-              <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-              <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-              <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+          <div className="handle flex h-8 cursor-move items-center justify-between border-b border-gray-800 bg-[#1f1f1f] px-3">
+            <div className="flex min-w-0 items-center">
+              <div className="flex shrink-0 space-x-1.5">
+                <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              </div>
+              <div className="ml-3 truncate select-none text-xs text-gray-400">
+                Portfolio - VS Code
+              </div>
             </div>
-            <div className="ml-3 select-none text-xs text-gray-400">
-              Portfolio - VS Code
+            <div className="ml-2 shrink-0">
+              <LanguageToggle />
             </div>
           </div>
 
@@ -48,7 +54,7 @@ export function IDELayout({ children }: { children: React.ReactNode }) {
                   <Sidebar />
                 </ResizablePanel>
                 <ResizableHandle withHandle={false} />
-                <ResizablePanel defaultSize={80}>
+                <ResizablePanel defaultSize={84}>
                   <div className="flex h-full flex-col">
                     <Tabs />
                     <div className="flex flex-1 overflow-y-auto bg-gray-800">

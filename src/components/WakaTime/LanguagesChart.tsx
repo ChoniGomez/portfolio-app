@@ -2,6 +2,7 @@
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { Payload } from "recharts/types/component/DefaultTooltipContent";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface LanguageData {
   name: string;
@@ -11,6 +12,7 @@ interface LanguageData {
 }
 
 export default function LanguagesChart({ data }: { data: LanguageData[] }) {
+  const { t } = useLanguage();
   // Separate languages into main and small percentages
   const mainLanguages: LanguageData[] = [];
   const smallLanguages: LanguageData[] = [];
@@ -43,7 +45,7 @@ export default function LanguagesChart({ data }: { data: LanguageData[] }) {
   return (
     <div className="flex h-full min-h-[360px] w-full flex-col items-center justify-center rounded-lg bg-gray-800 p-4">
       <h2 className="mb-4 text-center text-lg font-medium text-gray-200">
-        Lenguajes Utilizados (Últimos 30 Días)
+        {t.codingStats.languagesTitle}
       </h2>
       <div className="flex h-[calc(100%-2rem)] w-full max-w-full items-center justify-center overflow-hidden">
         <div className="flex h-full w-full max-w-full origin-center items-center justify-center scale-90 sm:scale-95">
@@ -88,8 +90,8 @@ export default function LanguagesChart({ data }: { data: LanguageData[] }) {
                     )
                     .join("\n");
                   return [
-                    `${value.toFixed(1)}%\n\nDesglose de lenguajes menores al 1%:\n${breakdownText}`,
-                    "Otros",
+                    `${value.toFixed(1)}%\n\n${t.codingStats.languagesBreakdownPrefix}\n${breakdownText}`,
+                    t.codingStats.otherCategory,
                   ];
                 }
                 return [`${value.toFixed(1)}%`, name];

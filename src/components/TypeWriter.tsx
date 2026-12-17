@@ -18,6 +18,11 @@ export function TypeWriter({
   const [showCursor, setShowCursor] = useState(true);
 
   useEffect(() => {
+    setDisplayText("");
+    setCurrentIndex(0);
+  }, [text]);
+
+  useEffect(() => {
     if (currentIndex < text.length) {
       const timeout = setTimeout(() => {
         setDisplayText((prev) => prev + text[currentIndex]);

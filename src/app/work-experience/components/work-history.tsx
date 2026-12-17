@@ -3,39 +3,11 @@
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Building2, CalendarDays } from "lucide-react";
-
-interface WorkHistoryItem {
-  period: string;
-  role: string;
-  company: string;
-  description: string;
-}
-
-const workHistory: WorkHistoryItem[] = [
-  {
-    period: "Enero 2017 - Actualidad",
-    role: "Desarrollo de Software y Programación de Robots.",
-    company: "Escuela de Robótica de Misiones",
-    description:
-      "Programación de sistemas embebidos en C/C++ y Arduino. Integración IoT con PySerial y Bluetooth. Desarrollo de scripts de visión artificial con Python, OpenCV y YOLO. Diseño de arquitectura algorítmica y traducción de requerimientos mecánicos en código eficiente.",
-  },
-  {
-    period: "Enero 2026 - Actualidad",
-    role: "Consultor de Software / Desarrollador Freelance",
-    company: "CultiShop - Plataforma de E-commerce",
-    description:
-      "Arquitectura y despliegue (DevOps) en VPS DonWeb, Nginx y Docker. Desarrollo Backend RESTful con Node.js y Fastify. Modelado relacional en PostgreSQL. Integración con frontend en React.",
-  },
-  {
-    period: "Enero 2026 - Actualidad",
-    role: "Consultor de Software / Desarrollador Freelance",
-    company: "QueRico! - Plataforma de E-commerce",
-    description:
-      "Arquitectura Full-Stack. Backend con Node.js y Express para control dinámico de stock y promociones. Base de datos PostgreSQL. Integración comercial con WhatsApp. Despliegue cloud continuo en Vercel y Render.",
-  },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const WorkHistory = () => {
+  const { language, t } = useLanguage();
+
   return (
     <div className="container mx-auto px-4 py-12">
       <motion.div
@@ -44,14 +16,14 @@ const WorkHistory = () => {
         transition={{ duration: 0.5 }}
         className="text-center mb-16"
       >
-        <h1 className="text-4xl font-bold mb-4">Experiencia Laboral</h1>
+        <h1 className="text-4xl font-bold mb-4">{t.workExperience.title}</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Mi trayectoria profesional en tecnología y desarrollo de soluciones.
+          {t.workExperience.subtitle}
         </p>
       </motion.div>
 
       <div className="max-w-4xl mx-auto">
-        {workHistory.map((item, index) => (
+        {t.workExperience.items.map((item, index) => (
           <motion.div
             key={`${item.company}-${index}`}
             initial={{ opacity: 0, x: -20 }}
@@ -70,15 +42,18 @@ const WorkHistory = () => {
                     <h3 className="text-xl font-semibold">{item.role}</h3>
                   </div>
                   <div className="flex items-center gap-2 text-muted-foreground mb-4">
-                    <Building2 className="w-4 h-4" />
+                    <Building2 className="w-4 h-4 shrink-0" />
                     <span>{item.company}</span>
                   </div>
-                  <p className="text-muted-foreground text-justify hyphens-auto" lang="es">
+                  <p
+                    className="text-muted-foreground text-justify hyphens-auto"
+                    lang={language}
+                  >
                     {item.description}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground whitespace-nowrap">
-                  <CalendarDays className="w-4 h-4" />
+                  <CalendarDays className="w-4 h-4 shrink-0" />
                   <span>{item.period}</span>
                 </div>
               </div>

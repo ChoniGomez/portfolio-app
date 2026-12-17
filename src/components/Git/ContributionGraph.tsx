@@ -1,3 +1,7 @@
+"use client";
+
+import { useLanguage } from "@/contexts/LanguageContext";
+
 interface ContributionDay {
   contributionCount: number;
   date: string;
@@ -17,6 +21,8 @@ interface ContributionGraphProps {
 }
 
 export function ContributionGraph({ contributions }: ContributionGraphProps) {
+  const { t } = useLanguage();
+
   const getContributionColor = (count: number) => {
     if (count === 0) return "bg-gray-900";
     if (count <= 3) return "bg-green-900/90";
@@ -28,7 +34,7 @@ export function ContributionGraph({ contributions }: ContributionGraphProps) {
   return (
     <div className="flex flex-col items-center space-y-2">
       <div className="text-sm text-gray-400">
-        {contributions.totalContributions} contribuciones en el último año
+        {contributions.totalContributions} {t.codingStats.contributionsLastYear}
       </div>
       <div className="w-full overflow-x-auto">
         <div className="min-w-max px-4">
@@ -41,9 +47,9 @@ export function ContributionGraph({ contributions }: ContributionGraphProps) {
                     className={`h-3 w-3 rounded-sm ${getContributionColor(
                       day.contributionCount,
                     )}`}
-                    title={`${day.contributionCount} contribuciones el ${new Date(
+                    title={`${day.contributionCount} ${t.codingStats.contributionsOn} ${new Date(
                       day.date,
-                    ).toLocaleDateString()}`}
+                    ).toLocaleDateString(t.locale)}`}
                   />
                 ))}
               </div>
