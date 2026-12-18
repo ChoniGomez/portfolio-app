@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 // This will be set at build time
-const BUILD_DATE = '2026-12-17T21:31:06.818Z';
+const BUILD_DATE = '2026-12-18T03:42:04.393Z';
 
 export async function GET() {
   try {

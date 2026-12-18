@@ -3,6 +3,7 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   lang: "en",
   locale: "en-US",
+  cvUrl: "/CV - Jonathan M Gomez.pdf",
   cvFileName: "CV - Jonathan M Gomez.pdf",
   common: {
     switchLanguageAria: "Switch language to Spanish",
