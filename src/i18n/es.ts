@@ -23,9 +23,9 @@ export const es: Dictionary = {
     badge: "Ingeniero en Informática & Full Stack",
     greeting: "Hola, soy Jonathan Matias Gomez",
     bioParagraph1:
-      "Ingeniero en Informática y Full Stack Developer residiendo en Posadas, Misiones. Especializado en el desarrollo de aplicaciones web modernas, inteligencia artificial, visión por computadora y electrónica integrada.",
+      "Ingeniero en Informática con sólida base en algoritmia, metaheurísticas y arquitectura de software back-end. Especializado en diseñar e implementar soluciones tecnológicas integrales: desde la lógica del servidor, bases de datos e inteligencia artificial local (n8n, Ollama, OpenCV, YOLO) hasta el despliegue y administración de infraestructura en producción (DevOps).",
     bioParagraph2:
-      "Combino la excelencia técnica con la pasión por la enseñanza para construir soluciones de software robustas y formar a la próxima generación de desarrolladores. ¡Construyamos algo increíble juntos!",
+      "Capacitado para liderar el ciclo completo de desarrollo de software y apasionado por la robótica, los sistemas embebidos y la enseñanza. ¡Construyamos algo increíble juntos!",
     learnMore: "Saber más",
     contact: "Contacto",
     downloadCv: "Descargar CV",
@@ -35,11 +35,11 @@ export const es: Dictionary = {
   about: {
     title: "Sobre Mí",
     intro:
-      "Hola, soy Jonathan Matias Gomez, Ingeniero en Informática y Full Stack Developer residiendo en Posadas, Misiones. Especializado en el desarrollo de aplicaciones web modernas, inteligencia artificial, visión por computadora y electrónica integrada. Combino la excelencia técnica con la pasión por la enseñanza para construir soluciones de software robustas y formar a la próxima generación de desarrolladores.",
-    technologiesTitle: "Tecnologías y Herramientas",
+      "Hola, soy Jonathan Matias Gomez, Ingeniero en Informática (Universidad Gastón Dachary) residiendo en Misiones, Argentina. Cuento con una sólida base en algoritmia, metaheurísticas y arquitectura de software back-end, diseñando soluciones integrales que abarcan desde APIs RESTful, bases de datos relacionales y agentes de IA local hasta el despliegue y administración de infraestructura en producción (DevOps).",
+    technologiesTitle: "Habilidades Técnicas",
     approachTitle: "Mi Enfoque",
     approachBody:
-      "Creo firmemente en escribir software limpio, escalable y mantenible, integrando hardware y software para resolver desafíos del mundo real. La docencia y la creación tecnológica van de la mano en cada uno de mis proyectos.",
+      "Creo firmemente en escribir software limpio, escalable y mantenible, liderando el ciclo completo de desarrollo desde la arquitectura y el modelado de datos hasta la puesta en producción con Docker y Nginx, integrando además IA, automatización y sistemas embebidos para resolver desafíos reales.",
     connectTitle: "Conectemos",
     connectBody:
       "Siempre estoy interesado en nuevas oportunidades, proyectos y colaboraciones. ¡Construyamos algo increíble juntos! Puedes contactarme a través del formulario o de mis canales de contacto.",
@@ -47,14 +47,15 @@ export const es: Dictionary = {
   name: string;
   role: string;
   location: string;
-  currentCompany: string;
+  education: string;
+  currentRoles: string[];
   skills: {
-    frontend: string[];
-    backend: string[];
+    languages: string[];
+    webDevelopment: string[];
     databases: string[];
-    aiAndVision: string[];
-    infrastructureAndNetworking: string[];
-    electronicsAndRobotics: string[];
+    devOpsAndInfra: string[];
+    aiAndAutomation: string[];
+    tools: string[];
   };
 }
 
@@ -62,27 +63,44 @@ export const es: Dictionary = {
 const me: Developer = {
   name: "Jonathan Matias Gomez",
   role: "Ingeniero en Informática & Full Stack Developer",
-  location: "Posadas, Misiones, Argentina",
-  currentCompany: "Escuela de Robótica de Misiones",
+  location: "Misiones, Argentina",
+  education: "Ingeniería en Informática - Universidad Gastón Dachary (2012 - 2026)",
+  currentRoles: [
+    "Escuela de Robótica de Misiones (Desarrollo de Software y Robótica)",
+    "Consultor de Software / Desarrollador Freelance (CultiShop & QueRico!)",
+  ],
   skills: {
-    frontend: ["React", "Next.js", "Angular", "Vue.js", "TypeScript", "JavaScript"],
-    backend: [
+    languages: ["Python", "Java", "C/C++", "PHP", "JavaScript", "TypeScript", "Arduino"],
+    webDevelopment: [
       "Node.js",
-      "PHP (CodeIgniter)",
-      "Java (Spring Boot)",
+      "Fastify",
+      "Express",
+      "React",
+      "Tailwind CSS",
+      "Spring Boot",
+      "CodeIgniter",
+      "AngularJS",
+      "Vue.js",
     ],
-    databases: ["PostgreSQL", "MySQL", "MongoDB"],
-    aiAndVision: ["Python", "OpenCV"],
-    infrastructureAndNetworking: [
-      "Linux",
-      "Windows",
-      "Cisco Packet Tracer",
+    databases: ["PostgreSQL", "MySQL", "MongoDB", "Neon"],
+    devOpsAndInfra: [
       "Docker",
+      "Nginx (SSL / Proxy Inverso)",
+      "PM2",
+      "VPS (DonWeb)",
+      "Vercel",
+      "Render",
+      "DNS",
     ],
-    electronicsAndRobotics: [
-      "Arduino",
-      "C++",
+    aiAndAutomation: [
+      "n8n",
+      "Webhooks",
+      "Ollama (Qwen 2.5)",
+      "PLN / Chatbots determinísticos",
+      "OpenCV",
+      "YOLO",
     ],
+    tools: ["Git", "GitHub"],
   },
 };`,
   },
@@ -91,7 +109,7 @@ const me: Developer = {
     formTitle: "Envíame un mensaje",
     codeSnippet: `{
   "contactInfo": {
-    "location": "Posadas, Misiones, Argentina",
+    "location": "Misiones, Argentina",
     "availability": "Disponible para oportunidades y proyectos"
   },
 
@@ -137,74 +155,128 @@ const me: Developer = {
     },
     items: {
       cultishop: {
-        title: "CultiShop",
+        title: "CultiShop - Plataforma E-commerce Integral",
         summary:
-          "E-commerce integral. Node.js, Fastify, React, PostgreSQL, Docker.",
+          "Tienda online en producción (VPS DonWeb, Nginx, SSL, Docker) con Node.js, TypeScript, Fastify, React y PostgreSQL. Incluye API RESTful, ofertas avanzadas y asistente virtual con n8n y Ollama (~135 ms, 56 pruebas automatizadas).",
       },
       querico: {
-        title: "QueRico!",
+        title: "QueRico! - Plataforma E-commerce Integral",
         summary:
-          "E-commerce gastronómico en tiempo real. React, Node.js, Express, PostgreSQL, Tailwind.",
+          "Tienda online gastronómica full-stack con React, Node.js, Express, PostgreSQL (Neon) y Tailwind CSS. Catálogo en tiempo real, stock dinámico, panel admin con estados de pedidos, promociones por volumen y despliegue en Vercel/Render.",
       },
       guarasoft: {
-        title: "GuaraSoft",
+        title: "GuaraSoft - Gestión de Postventa Automotriz",
         summary:
-          "Sistema de Gestión de Postventa Automotriz. Java, JPA, PostgreSQL.",
+          "Desarrollo backend corporativo con Java, JPA y PostgreSQL para el seguimiento de vehículos, mantenimientos y clientes mediante mapeo objeto-relacional (ORM).",
       },
       "supermercado-sooper": {
-        title: "Supermercado SOOPER",
-        summary: "Plataforma POS y Backend. Java, Spring Boot, MySQL.",
+        title: "Supermercado SOOPER - Plataforma POS y Backend",
+        summary:
+          "Solución integral de punto de venta y control de inventario utilizando Java, Spring Boot y MySQL.",
       },
       "sistema-control-stock": {
         title: "Sistema Integral de Control de Stock",
-        summary: "Vanilla JS, PHP, MySQL.",
+        summary:
+          "Desarrollo full-stack clásico con Vanilla JS, PHP y MySQL enfocado en la manipulación dinámica del DOM y lógica de negocio en servidor.",
       },
       "plataforma-fullstack-mean": {
         title: "Plataforma Web Fullstack MEAN",
-        summary: "AngularJS, Node.js, MongoDB.",
+        summary:
+          "Aplicación end-to-end asíncrona con AngularJS, Node.js y MongoDB demostrando dominio completo del ciclo de vida de los datos.",
       },
       "optimizacion-recursos-tesis": {
-        title: "Sistema de Optimización de Recursos (Tesis)",
+        title: "Sistema de Optimización de Recursos mediante Metaheurísticas",
         summary:
-          "Algoritmos Genéticos (AG) y Optimización de Colonia de Hormigas (OCH) en Python.",
+          "Trabajo final de grado para problemas de scheduling NP-duros con Python, Algoritmos Genéticos (AG) y Optimización de Colonia de Hormigas (OCH).",
       },
       "machine-learning-vision-artificial": {
         title: "Modelos de Machine Learning y Visión Artificial",
         summary:
-          "Detección de objetos y clasificación con Python, OpenCV, YOLO, K-Means++.",
+          "Algoritmos de inteligencia artificial con Python, OpenCV y YOLO para detección de objetos en tiempo real y clasificación heurística de datos (K-Means++).",
       },
       "integracion-hardware-software-embebidos": {
         title: "Integración Hardware/Software y Sistemas Embebidos",
         summary:
-          "Desarrollo de lógica de control con C/C++ en Arduino, sincronización IoT (PySerial/Bluetooth) aplicados a prototipos mecánicos y automatización.",
+          "Lógica de control con C/C++ en Arduino y sincronización IoT (PySerial y Bluetooth) aplicados a prototipos robóticos y automatización.",
       },
     },
   },
   workExperience: {
     title: "Experiencia Laboral",
     subtitle:
-      "Mi trayectoria profesional en tecnología y desarrollo de soluciones.",
+      "Mi trayectoria profesional en desarrollo de software, arquitectura back-end, DevOps e IA.",
     items: [
       {
         period: "Enero 2017 - Actualidad",
-        role: "Desarrollo de Software y Programación de Robots.",
+        role: "Desarrollo de Software y Programación de Robots",
         company: "Escuela de Robótica de Misiones",
         description:
-          "Programación de sistemas embebidos en C/C++ y Arduino. Integración IoT con PySerial y Bluetooth. Desarrollo de scripts de visión artificial con Python, OpenCV y YOLO. Diseño de arquitectura algorítmica y traducción de requerimientos mecánicos en código eficiente.",
+          "Programación de sistemas embebidos en C/C++ y Arduino (sensores y actuadores). Integración IoT con PySerial y Bluetooth para sincronizar robots con apps web y móviles. Scripts de visión artificial en Python con OpenCV y YOLO para detección de objetos y reconocimiento facial en tiempo real. Diseño de arquitectura algorítmica para automatización de procesos físicos.",
       },
       {
-        period: "Enero 2026 - Actualidad",
+        period: "Septiembre 2026 - Actualidad",
         role: "Consultor de Software / Desarrollador Freelance",
-        company: "CultiShop - Plataforma de E-commerce",
+        company: "CultiShop - Plataforma de E-commerce Integral",
         description:
-          "Arquitectura y despliegue (DevOps) en VPS DonWeb, Nginx y Docker. Desarrollo Backend RESTful con Node.js y Fastify. Modelado relacional en PostgreSQL. Integración con frontend en React.",
+          "Arquitectura y despliegue DevOps en VPS DonWeb con Nginx (proxy inverso, SSL Let's Encrypt, DNS) y Docker. Backend RESTful con Node.js, TypeScript y Fastify, modelado en PostgreSQL e integración con React. Diseño de asistente virtual híbrido en producción orquestado con n8n y Ollama (Qwen 2.5 0.5B), clasificación determinística con corrección Levenshtein, SQL en tiempo real y sesiones JWT/invitados en PostgreSQL (56 pruebas automatizadas en TypeScript, 100% de precisión, ~135 ms de latencia).",
       },
       {
-        period: "Enero 2026 - Actualidad",
+        period: "Septiembre 2026 - Actualidad",
         role: "Consultor de Software / Desarrollador Freelance",
-        company: "QueRico! - Plataforma de E-commerce",
+        company: "QueRico! - Plataforma de E-commerce Integral",
         description:
-          "Arquitectura Full-Stack. Backend con Node.js y Express para control dinámico de stock y promociones. Base de datos PostgreSQL. Integración comercial con WhatsApp. Despliegue cloud continuo en Vercel y Render.",
+          "Arquitectura y desarrollo Full-Stack para el sector gastronómico. Backend RESTful en Node.js y Express con control dinámico de stock, promociones por volumen/horario y panel de administración con búsqueda avanzada de órdenes. Modelado relacional en PostgreSQL (Neon) con seguimiento de estados de pedidos. Integración con WhatsApp, frontend responsivo en React y Tailwind CSS, y despliegue cloud continuo en Vercel y Render.",
+      },
+    ],
+    educationTitle: "Educación",
+    education: {
+      institution: "Universidad Gastón Dachary",
+      degree: "Ingeniería en Informática",
+      period: "Febrero 2012 - Agosto 2026",
+      location: "Misiones, Argentina",
+      status: "Plan de estudios finalizado / Tesis aprobada - Título en trámite.",
+    },
+    certificationsTitle: "Certificaciones Destacadas",
+    certifications: [
+      {
+        title: "AngularJS práctico: Web app con NodeJS y MongoDB",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "Domina Spring Boot",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "Conviértete en especialista en desarrollo Java",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "Domina Python",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "Domina Python: Inteligencia artificial",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "Java: Servicios web",
+        issuer: "LinkedIn Learning",
+        year: "2025",
+      },
+      {
+        title: "JavaScript para principiantes, el mejor curso para iniciarte",
+        issuer: "Udemy",
+        year: "2025",
+      },
+      {
+        title: "Python para Ciencia de Datos e Inteligencia Artificial",
+        issuer: "Silicon Misiones",
+        year: "2025",
       },
     ],
   },

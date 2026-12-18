@@ -12,8 +12,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "CultiShop",
-    summary: "E-commerce integral. Node.js, Fastify, React, PostgreSQL, Docker.",
+    title: "CultiShop - Plataforma E-commerce Integral",
+    summary: "Tienda online en producción (VPS DonWeb, Nginx, SSL, Docker) con Node.js, TypeScript, Fastify, React y PostgreSQL. Incluye API RESTful, ofertas avanzadas y asistente virtual con n8n y Ollama (~135 ms, 56 pruebas automatizadas).",
     category: "Full-Stack",
     technology: "Full-Stack",
     images: [
@@ -26,8 +26,8 @@ export const projects: Project[] = [
     publishedDate: "2026",
   },
   {
-    title: "QueRico!",
-    summary: "E-commerce gastronómico en tiempo real. React, Node.js, Express, PostgreSQL, Tailwind.",
+    title: "QueRico! - Plataforma E-commerce Integral",
+    summary: "Tienda online gastronómica full-stack con React, Node.js, Express, PostgreSQL (Neon) y Tailwind CSS. Catálogo en tiempo real, stock dinámico, panel admin con estados de pedidos, promociones por volumen y despliegue en Vercel/Render.",
     category: "Full-Stack",
     technology: "Full-Stack",
     images: [
@@ -96,8 +96,8 @@ export const projects: Project[] = [
     publishedDate: "2024",
   },
   {
-    title: "Sistema de Optimización de Recursos (Tesis)",
-    summary: "Algoritmos Genéticos (AG) y Optimización de Colonia de Hormigas (OCH) en Python.",
+    title: "Sistema de Optimización de Recursos mediante Metaheurísticas",
+    summary: "Trabajo final de grado para problemas de scheduling NP-duros con Python, Algoritmos Genéticos (AG) y Optimización de Colonia de Hormigas (OCH).",
     category: "IA & Visión",
     technology: "IA & Visión",
     images: [

@@ -14,7 +14,7 @@ import CelestialObjectWrapper from "@/components/CelestialObjectWrapper";
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Jonathan Matías Gómez | Ingeniero en Informática & Full Stack",
+  title: "Jonathan Matias Gomez | Ingeniero en Informática & Full Stack",
   description: "A developer portfolio styled like a modern IDE",
 };
 

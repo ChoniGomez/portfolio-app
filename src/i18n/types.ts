@@ -7,6 +7,20 @@ export interface WorkExperienceItem {
   description: string;
 }
 
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
+  location: string;
+  status: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  year: string;
+}
+
 export interface ProjectTranslation {
   title: string;
   summary: string;
@@ -93,6 +107,10 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     items: WorkExperienceItem[];
+    educationTitle: string;
+    education: EducationItem;
+    certificationsTitle: string;
+    certifications: CertificationItem[];
   };
   codingStats: {
     repositories: string;
